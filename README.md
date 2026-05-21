@@ -1,58 +1,64 @@
-# Zgadnij Liczbe 2
+# Zgadnij Liczbę 2 🎮
 
-Projekt zaliczeniowy napisany w C#. Jest to sequel gry "Zgadnij liczbe" z dodatkowymi ustawieniami, Hall of Fame oraz trybem Nowa Gra Plus.
+Projekt zaliczeniowy z Podstaw Programowania. Jest to sequel klasycznej gry konsolowej "Zgadnij Liczbę", napisany w języku C# z wykorzystaniem paradygmatu programowania obiektowego (OOP). Gra została rozbudowana o nowe tryby, pomiar czasu, zaawansowane ustawienia oraz wielojęzyczność.
 
-## Jak uruchomic gre
+## 📝 Opis projektu
 
-1. Otworz projekt w Visual Studio.
-2. Uruchom projekt `Zgadnij_Liczbe_by_P4WK0`.
-3. W menu glownym wybierz `Nowa Gra`.
+Gra polega na odgadnięciu ukrytej przez komputer liczby w jak najmniejszej liczbie prób oraz w jak najkrótszym czasie. Aplikacja podpowiada graczowi, czy podana wartość jest za duża, czy za mała, wykorzystując do tego losową pulę komunikatów. Wyniki najlepszych graczy są zapisywane w Hall of Fame z podziałem na poziomy trudności.
 
-## Zasady gry
+Projekt w pełni realizuje zasadę **"jedna klasa na plik"** i opiera się na przejrzystej strukturze obiektowej.
 
-Gracz wybiera poziom trudnosci:
+---
 
-- latwy: liczby od 1 do 50,
-- sredni: liczby od 1 do 100,
-- trudny: liczby od 1 do 250.
+## 📖 Instrukcja do gry (Jak grać?)
 
-Celem gry jest odgadniecie ukrytej liczby. Po kazdej probie gra informuje, czy podana liczba jest za mala, czy za duza. Na ekranie wyswietlany jest aktualny numer proby.
+1. **Uruchomienie:** Po uruchomieniu aplikacji zobaczysz Ekran Powitalny. Do nawigacji po menu używaj klawiatury numerycznej (wpisując odpowiednią cyfrę i zatwierdzając klawiszem `Enter`).
+2. **Rozpoczęcie rozgrywki:** Z menu głównego wybierz `1. Nowa Gra`.
+3. **Wybór trybu:** Gra zapyta o tryb (Standardowy lub Nowa Gra Plus).
+4. **Wybór trudności:** Wybierz zakres losowanej liczby (Łatwy, Średni lub Trudny).
+5. **Tryb zakładu:** Jeśli włączony (domyślnie), przed grą standardową zostaniesz zapytany, czy chcesz ustawić maksymalny limit prób. Przekroczenie go oznacza natychmiastową przegraną (Game Over).
+6. **Zgadywanie:** Wpisuj swoje liczby. Gra poinformuje Cię, czy musisz celować wyżej, czy niżej.
+7. **Zwycięstwo:** Po trafieniu prawidłowej liczby, system podsumuje Twoje próby oraz czas gry w sekundach. Zostaniesz poproszony o podanie imienia, które trafi do **Hall of Fame**.
 
-## Tryby gry
+---
 
-### Gra standardowa
+## ⚙️ Tryby Gry i Poziomy Trudności
 
-Klasyczny tryb gry, w ktorym ukryta liczba pozostaje taka sama przez cala rozgrywke.
+### Tryby Gry:
 
-### Nowa Gra Plus
+* **Standardowa (Zgadnij liczbę 1):** Klasyczna rozgrywka. Liczba jest losowana raz na początku gry.
+* **Nowa Gra Plus (NG+):** Utrudniona wersja gry. Ukryta liczba jest **przelosowywana** w trakcie rozgrywki co określoną liczbę strzałów (w zależności od poziomu trudności). Tryb zakładu w tej opcji jest wyłączony. Wyniki uzyskane w tym trybie są specjalnie oznaczone `[*NOWA GRA PLUS*]` w Hall of Fame.
 
-W tym trybie ukryta liczba jest losowana ponownie:
+### Poziomy trudności:
 
-- co 8 prob na poziomie latwym,
-- co 7 prob na poziomie srednim,
-- co 6 prob na poziomie trudnym.
+* **Łatwy:** Zakres 1 - 50 (W trybie NG+ liczba zmienia się co **8 strzałów**).
+* **Średni:** Zakres 1 - 100 (W trybie NG+ liczba zmienia się co **7 strzałów**).
+* **Trudny:** Zakres 1 - 250 (W trybie NG+ liczba zmienia się co **6 strzałów**).
 
-W trybie Nowa Gra Plus tryb zakladu jest niedostepny.
+---
 
-## Tryb zakladu
+## 🏆 Hall of Fame (Tabela Wyników)
 
-W grze standardowej gracz moze wybrac limit prob. Jesli nie odgadnie liczby przed przekroczeniem limitu, przegrywa rozgrywke.
+* Tablica najlepszych wyników (TOP 5) pojawia się w menu głównym **dopiero po rozegraniu pierwszej gry**.
+* Wyniki są dzielone ze względu na poziomy trudności.
+* Sortowanie odbywa się automatycznie: wygrywa gracz z **najmniejszą liczbą prób**. Jeśli gracze mają tyle samo prób, o wyższym miejscu decyduje **krótszy czas gry** (w sekundach).
 
-## Hall of Fame
+---
 
-Hall of Fame przechowuje najlepsze wyniki osobno dla kazdego poziomu trudnosci. Wpis zawiera:
+## 🛠️ Ustawienia Gry
 
-- imie gracza,
-- liczbe prob,
-- czas rozgrywki w sekundach,
-- oznaczenie, czy wynik zostal uzyskany w trybie Nowa Gra Plus.
+Z poziomu ekranu startowego możesz wejść w `Ustawienia`, gdzie masz na żywo podgląd aktualnej konfiguracji. Możesz tam:
 
-Wyniki sa sortowane najpierw po liczbie prob, a jesli liczba prob jest taka sama, wyzej znajduje sie gracz z krotszym czasem.
+* **Zmienić język gry (PL / EN):** Aplikacja natychmiast przetłumaczy całe menu, komunikaty oraz podpowiedzi podczas zgadywania.
+* **Włączyć / Wyłączyć tryb zakładu:** Zdecyduj, czy gra ma pytać o limit prób przed rozpoczęciem standardowej rozgrywki.
+* **Wyczyścić Hall of Fame:** Trwale usunąć wszystkie zapisane rekordy ze wszystkich poziomów trudności (wymaga wpisania potwierdzenia `T`/`Y`).
 
-## Ustawienia
+---
 
-W menu ustawien mozna:
+## 💻 Wymagania techniczne
+.NET SDK (wersja wspierająca C# 8.0 lub wyżej)
 
-- zmienic jezyk gry: PL / EN,
-- wlaczyc lub wylaczyc pytanie o tryb zakladu,
-- wyczyscic Hall of Fame po potwierdzeniu decyzji.
+Środowisko IDE, np. Visual Studio, Visual Studio Code lub Rider.
+
+* .NET SDK (wersja wspierająca C# 8.0 lub wyżej)
+* Środowisko IDE, np. Visual Studio, Visual Studio Code lub Rider.iu decyzji.
